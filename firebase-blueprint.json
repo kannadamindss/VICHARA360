@@ -1,0 +1,561 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Kannada digital newspaper article published or drafted in VICHARA360.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 220
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 60000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "karnataka",
+            "politics",
+            "cinema",
+            "sports",
+            "technology",
+            "agriculture",
+            "education",
+            "employment",
+            "business",
+            "health"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "imageCaption": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "imageCredit": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "scheduled", "published"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "leadStory": {
+          "type": "boolean"
+        },
+        "views": {
+          "type": "integer"
+        },
+        "readingTime": {
+          "type": "integer"
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "scheduledFor": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "subtitle",
+        "excerpt",
+        "content",
+        "category",
+        "tags",
+        "authorName",
+        "authorId",
+        "imageUrl",
+        "imageAlt",
+        "imageCaption",
+        "imageCredit",
+        "status",
+        "featured",
+        "leadStory",
+        "views",
+        "readingTime",
+        "seoTitle",
+        "seoDescription",
+        "publishedAt",
+        "scheduledFor",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BreakingNewsItem": {
+      "title": "BreakingNewsItem",
+      "description": "Urgent Kannada breaking news ticker headline.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "articleSlug": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "articleSlug", "priority", "active", "authorId", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "News section category configuration limited strictly to the approved Kannada taxonomy.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "enum": [
+            "karnataka",
+            "politics",
+            "cinema",
+            "sports",
+            "technology",
+            "agriculture",
+            "education",
+            "employment",
+            "business",
+            "health"
+          ]
+        },
+        "nameKn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "descriptionKn": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "order": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slug", "nameKn", "descriptionKn", "order", "active", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Sponsor banner or AdSense-ready placement slot.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "header",
+            "homepage_banner",
+            "sidebar",
+            "article_inline",
+            "footer",
+            "mobile_banner"
+          ]
+        },
+        "advertiser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "targetUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "adCodeType": {
+          "type": "string",
+          "enum": ["native_card", "adsense_ready"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "impressions": {
+          "type": "integer"
+        },
+        "clicks": {
+          "type": "integer"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "placement",
+        "advertiser",
+        "headline",
+        "description",
+        "imageUrl",
+        "targetUrl",
+        "adCodeType",
+        "active",
+        "impressions",
+        "clicks",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Cataloged editorial photograph or uploaded media asset.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "altText": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "credit": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "url", "altText", "caption", "credit", "category", "authorId", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public brand settings, social profiles, and integration IDs (no secrets).",
+      "type": "object",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "officeAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "ga4MeasurementId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "adsensePublisherId": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "socialTwitter": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "socialFacebook": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "socialInstagram": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "socialYoutube": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "siteName",
+        "tagline",
+        "contactEmail",
+        "officeAddress",
+        "ga4MeasurementId",
+        "adsensePublisherId",
+        "socialTwitter",
+        "socialFacebook",
+        "socialInstagram",
+        "socialYoutube",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized editorial administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "editor"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "displayName", "addedBy", "createdAt"]
+    },
+    "BackupLog": {
+      "title": "BackupLog",
+      "description": "Audit log for exported or restored database snapshots.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "enum": ["export", "restore"]
+        },
+        "articleCount": {
+          "type": "integer"
+        },
+        "categoryCount": {
+          "type": "integer"
+        },
+        "adCount": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["label", "action", "articleCount", "categoryCount", "adCount", "createdBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated reader or admin account profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Kannada news articles; public read only when status == 'published', full CRUD restricted to admins."
+    },
+    "/breakingNews/{tickerId}": {
+      "schema": { "$ref": "#/entities/BreakingNewsItem" },
+      "description": "Breaking news ticker headlines; public read only when active == true, write restricted to admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Approved 10 news section categories (plus ಮುಖಪುಟ home aggregator in UI); public read, admin write."
+    },
+    "/ads/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Ad placements; public read only when active == true, full management restricted to admins."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Admin-only media library catalog."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site configuration document (settingId: 'public'), writable only by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs; writable only by the bootstrapped super-admin."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupLog" },
+      "description": "Admin-only backup export and restore audit trail."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-isolated user profile readable/writable only by the matching owner or admin."
+    }
+  }
+}

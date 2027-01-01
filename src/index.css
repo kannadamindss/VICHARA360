@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FFFFFF;
+  --color-cream: #FAF7F2;
+  --color-cream-deep: #F1ECE2;
+  --color-ink: #141413;
+  --color-ink-soft: #3D3B37;
+  --color-muted: #656057;
+  --color-rule: #E3DDD2;
+  --color-rule-strong: #C9C0B1;
+  --color-press: #991B1B;
+  --color-press-dark: #7F1D1D;
+  --color-press-soft: #FEF2F2;
+  --font-display: "Noto Serif Kannada", "Noto Sans Kannada", Georgia, serif;
+  --font-sans: "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-press);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth breaking news ticker animation */
+@keyframes vichara-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: vichara-ticker 48s linear infinite;
+}
+
+.ticker-track:hover,
+.ticker-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle scrollbar hiding for horizontal nav on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Newspaper print stylesheet */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print,
+  .ad-slot {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

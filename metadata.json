@@ -1,0 +1,6 @@
+{
+  "name": "ವಿಚಾರ360 (VICHARA360)",
+  "description": "ಕರ್ನಾಟಕದ ವಿಶ್ವಾಸಾರ್ಹ ಕನ್ನಡ ಡಿಜಿಟಲ್ ದಿನಪತ್ರಿಕೆ ಮತ್ತು ಸುದ್ದಿ ಜಾಲತಾಣ — ನಿಖರ ಸುದ್ದಿ, ವಿಶ್ಲೇಷಣೆ, ರಾಜಕೀಯ, ಸಿನಿಮಾ, ಕ್ರೀಡೆ, ತಂತ್ರಜ್ಞಾನ, ಕೃಷಿ, ಶಿಕ್ಷಣ, ಉದ್ಯೋಗ, ವ್ಯಾಪಾರ ಮತ್ತು ಆರೋಗ್ಯ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
