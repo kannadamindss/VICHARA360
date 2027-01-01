@@ -1,12 +1,9 @@
 {
-  "projectId": "utilitarian-realm-b3zd3",
-  "appId": "1:84244102382:web:cd37e39a07758b9f5747ff",
-  "apiKey": "AIzaSyDHJcJgUg7K0x4EnZ5IfcqswX1Omw07E1I",
-  "authDomain": "utilitarian-realm-b3zd3.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-715a1409-9267-4e9e-81a3-8490de74b655",
-  "storageBucket": "utilitarian-realm-b3zd3.firebasestorage.app",
-  "messagingSenderId": "84244102382",
-  "measurementId": "",
-  "oAuthClientId": "84244102382-6s6bbmn5tm5k73agsccn49203o5ub732.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "projectId": "vichara-82f04",
+  "appId": "1:596142562233:web:a738cfa1e05e9408947468",
+  "apiKey": "AIzaSyCZ0xt7j8nf0JNqLu0lKswCZPiv5ZO1mlY",
+  "authDomain": "vichara-82f04.firebaseapp.com",
+  "storageBucket": "vichara-82f04.firebasestorage.app",
+  "messagingSenderId": "596142562233",
+  "measurementId": "G-BX2HSX457L"
 }
