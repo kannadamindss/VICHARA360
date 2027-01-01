@@ -20,7 +20,7 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const SUPER_ADMIN_EMAIL = 'k688142@gmail.com';
+export const SUPER_ADMIN_EMAIL = 'kannadamindss@gmail.com';
 
 export function isVerifiedSuperAdmin(user: User | null): boolean {
   return Boolean(user && user.emailVerified && user.email === SUPER_ADMIN_EMAIL);
